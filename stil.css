@@ -701,8 +701,17 @@ body.hizli-var { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .vitrin-sekmeler button:hover, .vitrin-sekmeler button[aria-pressed="true"] { color: #fff; }
 .vitrin-cizgi { display: block; height: 2px; background: rgba(255, 255, 255, .28); overflow: hidden; }
 .vitrin-cizgi i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
-.vitrin-sekme-ad { display: none; font-size: var(--t-xs); font-weight: 550; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (min-width: 48rem) { .vitrin-sekme-ad { display: block; } .vitrin-icerik { padding-bottom: var(--a6); } }
+.vitrin-sekme-ad { display: block; font-size: var(--t-xs); font-weight: 550; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 48rem) { .vitrin-icerik { padding-bottom: var(--a6); } }
+/* telefonda sekmeler sığmaz: satır yana kayar, etkin sekme betikle görünür alana alınır */
+.vitrin-sekmeler { position: relative; }
+@media (max-width: 47.99rem) {
+  .vitrin-sekmeler { grid-auto-columns: minmax(38%, max-content); gap: var(--a4); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .vitrin-sekmeler::-webkit-scrollbar { display: none; }
+  .vitrin-sekmeler button { scroll-snap-align: start; min-height: 44px; }
+  .vitrin-sekme-ad { font-size: var(--t-s); }
+}
 .vitrin-dur { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: border-color var(--d1), background-color var(--d1); }
 .vitrin-dur:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
 .vitrin-dur svg { width: 16px; height: 16px; }

@@ -579,6 +579,8 @@
       sahne.forEach(function (s, k) { s.classList.toggle("aktif", k === i); });
       metin.forEach(function (m, k) { var a = k === i; m.classList.toggle("aktif", a); m.setAttribute("aria-hidden", a ? "false" : "true"); var l = $("a", m); if (l) l.tabIndex = a ? 0 : -1; });
       sekme.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); var c = $("i", b); if (c) c.style.transform = k < i ? "scaleX(1)" : "scaleX(0)"; });
+      var satir = sekme[i].parentNode;
+      if (satir.scrollWidth > satir.clientWidth + 1) satir.scrollTo({ left: Math.max(0, sekme[i].offsetLeft - (satir.clientWidth - sekme[i].offsetWidth) / 2), behavior: azHareket ? "auto" : "smooth" });
       var onceki = video(eski); if (onceki && eski !== i) setTimeout(function () { onceki.pause(); try { onceki.currentTime = 0; } catch (e) {} }, 700);
       var vd = yukle(i);
       sure = 7000; gecen = 0; bas = performance.now();
@@ -605,6 +607,17 @@
     }
     sekme.forEach(function (b, k) { b.addEventListener("click", function () { git(k, true); }); });
     durDugme.addEventListener("click", function () { durdu = !durdu; durumYaz(); });
+    // parmakla yana kaydırınca önceki ya da sonraki sahne; dikey kaydırma sayfayı kaydırmaya devam eder
+    var dx0 = null, dy0 = 0;
+    v.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1 || e.target.closest(".vitrin-sekmeler")) { dx0 = null; return; }
+      dx0 = e.touches[0].clientX; dy0 = e.touches[0].clientY;
+    }, { passive: true });
+    v.addEventListener("touchend", function (e) {
+      if (dx0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - dx0, dy = t.clientY - dy0; dx0 = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) git(dx < 0 ? i + 1 : i - 1, true);
+    }, { passive: true });
     document.addEventListener("visibilitychange", oynat);
     gozle(v, function (g) { gorunur = g; oynat(); });
     if (azHareket) { v.classList.add("durdu"); durDugme.setAttribute("aria-label", "Oynat"); }
