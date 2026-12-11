@@ -723,6 +723,15 @@ body.hizli-var { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .soz { font-size: var(--t-2xl); font-weight: 500; font-stretch: 85%; line-height: 1.2; letter-spacing: -.01em; max-width: 52rem; color: var(--murekkep-3); text-wrap: pretty; }
 .soz span { color: var(--murekkep); }
 .soz-bolum { padding-bottom: var(--a7); }
+.soz-bolum .etiket { margin-bottom: var(--a4); }
+.soz-maddeler { display: grid; gap: var(--a5); margin-top: var(--a7); }
+@media (min-width: 48rem) { .soz-maddeler { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .soz-maddeler { grid-template-columns: repeat(4, 1fr); gap: var(--a6); } }
+.soz-maddeler li { list-style: none; display: grid; gap: var(--a2); padding-top: var(--a4); border-top: 1px solid var(--murekkep); }
+.soz-maddeler strong { font-weight: 600; font-size: var(--t-l); font-stretch: 85%; }
+.soz-maddeler span { font-size: var(--t-s); color: var(--murekkep-2); }
+.soz-maddeler a { color: var(--murekkep); font-weight: 550; }
+.soz-maddeler a:hover { color: var(--led); }
 @media (min-width: 64rem) { .soz { font-size: clamp(1.75rem, 1rem + 1.6vw, 2.5rem); max-width: 62rem; } }
 
 /* ---------------------------------------------------------------- uygulama kartları */
